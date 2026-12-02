@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Hall } from '../types';
-import { MapPin, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MapPin, MessageCircle, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import Button from './Button';
 import { WHATSAPP_NUMBER } from '../constants';
 
@@ -91,10 +91,11 @@ const HallCard: React.FC<HallCardProps> = ({ hall }) => {
           </div>
         </div>
 
-        <div className="mb-8 flex flex-wrap gap-x-4 gap-y-2 content-start">
-          {hall.facilities.map((fac, idx) => (
-            <span key={idx} className="text-sm text-gray-700">
-              {fac}
+        <div className="mb-8 flex flex-wrap content-start items-start gap-2" aria-label={`Kemudahan ${hall.name}`}>
+          {hall.facilities.map((fac) => (
+            <span key={fac} className="inline-flex max-w-full items-start gap-1.5 rounded-full border border-primaryDark/15 bg-pink-50 px-3 py-1.5 text-sm font-medium leading-5 text-charcoal">
+              <Check size={14} className="mt-0.5 shrink-0 text-primaryDark" aria-hidden="true" />
+              <span className="break-words">{fac}</span>
             </span>
           ))}
         </div>
