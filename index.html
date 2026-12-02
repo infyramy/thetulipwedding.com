@@ -30,11 +30,11 @@
   <meta property="og:title" content="The Tulip Weddings - Pakej Perkahwinan Premium Batu Pahat" />
   <meta property="og:description"
     content="Perancang perkahwinan terkemuka di Batu Pahat, Johor. Pakej lengkap dewan, katering, pelamin, busana pengantin & makeup. Harga berpatutan, perkhidmatan profesional." />
-  <meta property="og:image" content="https://thetulipwedding.com/assets/images/hero/hero-wedding-02.jpg" />
-  <meta property="og:image:secure_url" content="https://thetulipwedding.com/assets/images/hero/hero-wedding-02.jpg" />
+  <meta property="og:image" content="https://thetulipwedding.com/assets/images/weddings/bride-getting-ready.jpeg" />
+  <meta property="og:image:secure_url" content="https://thetulipwedding.com/assets/images/weddings/bride-getting-ready.jpeg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="2560" />
-  <meta property="og:image:height" content="1705" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="1000" />
   <meta property="og:image:alt" content="Majlis perkahwinan premium The Tulip Weddings di Batu Pahat" />
   <meta property="og:locale" content="ms_MY" />
   <meta property="og:site_name" content="The Tulip Weddings" />
@@ -45,7 +45,7 @@
   <meta name="twitter:title" content="The Tulip Weddings - Pakej Perkahwinan Premium Batu Pahat" />
   <meta name="twitter:description"
     content="Perancang perkahwinan terkemuka di Batu Pahat, Johor. Pakej lengkap dewan, katering, pelamin & busana pengantin." />
-  <meta name="twitter:image" content="https://thetulipwedding.com/assets/images/hero/hero-wedding-02.jpg" />
+  <meta name="twitter:image" content="https://thetulipwedding.com/assets/images/weddings/bride-getting-ready.jpeg" />
   <meta name="twitter:image:alt" content="Majlis perkahwinan premium The Tulip Weddings di Batu Pahat" />
 
   <!-- Favicons -->
@@ -60,7 +60,7 @@
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "The Tulip Weddings",
-      "image": "https://thetulipwedding.com/assets/images/hero/hero-wedding-02.jpg",
+      "image": "https://thetulipwedding.com/assets/images/weddings/bride-getting-ready.jpeg",
       "description": "Perancang perkahwinan premium di Batu Pahat, Johor. Menyediakan pakej lengkap dewan, katering, pelamin, dan busana pengantin.",
       "address": {
         "@type": "PostalAddress",
@@ -81,7 +81,7 @@
       "priceRange": "RM 5,000 - RM 30,000",
       "openingHours": "Mo-Su 09:00-18:00",
       "sameAs": [
-        "https://www.instagram.com/dtulip_wedding/",
+        "https://www.instagram.com/thetulip_wedding/",
         "https://www.tiktok.com/@dtulip_wedding",
         "https://www.facebook.com/p/Dtulip-Bridal-Events-100042830275870/"
       ],
@@ -129,21 +129,32 @@
       theme: {
         extend: {
           fontSize: {
-            'base': ['1.05rem', '1.65rem'],
-            'lg': ['1.2rem', '1.85rem'],
+            'base': ['1rem', '1.65rem'],
+            'lg': ['1.125rem', '1.8rem'],
             '7xl': ['4.5rem', '1'],
-            '8xl': ['6rem', '1'],
+            '8xl': ['5.5rem', '1'],
           },
           colors: {
-            // The Tulip Identity 2026: Pink, White, Black
-            primary: '#FFF0F5', // Lavender Blush
-            primaryDark: '#BE185D', // Pink-700
-            pinkAccent: '#F472B6', // Pink-400 (Softer)
-            charcoal: '#121212', // Lifted Black (Graphite)
-            charcoalLight: '#1E1E1E', // Lighter Gray for cards
+            primary: '#FFF0F5',
+            primaryDark: '#BE185D',
+            pinkAccent: '#DB2777',
+            charcoal: '#121212',
+            charcoalLight: '#1E1E1E',
             surface: '#FFFFFF',
             silver: '#F8F9FA',
             gold: '#D4AF37',
+            pink: {
+              50: '#FDF2F8',
+              100: '#FCE7F3',
+              200: '#FBCFE8',
+              300: '#F9A8D4',
+              400: '#F472B6',
+              500: '#EC4899',
+              600: '#DB2777',
+              700: '#BE185D',
+              800: '#9D174D',
+              900: '#831843',
+            },
           },
           fontFamily: {
             serif: ['"Cormorant Garamond"', 'serif'],
@@ -217,6 +228,7 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       background-color: #FAFAFA;
+      color: #121212;
     }
 
     /* Custom Scrollbar */
@@ -225,16 +237,36 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: #121212;
+      background: #FAFAFA;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #EC4899;
-      border-radius: 4px;
+      background: #DB2777;
+      border-radius: 8px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
       background: #BE185D;
+    }
+
+    ::selection {
+      background: #FBCFE8;
+      color: #121212;
+    }
+
+    :focus-visible {
+      outline: 2px solid #934558;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* Screen reader only - hides visually but accessible to crawlers */
@@ -263,7 +295,6 @@
   }
 }
 </script>
-  <link rel="stylesheet" href="/index.css">
 </head>
 
 <body
@@ -391,8 +422,8 @@
           </address>
           <p>Ikuti kami di media sosial:</p>
           <ul>
-            <li><a href="https://www.instagram.com/dtulip_wedding/" title="Instagram The Tulip Weddings"
-                rel="noopener noreferrer">Instagram @dtulip_wedding</a></li>
+            <li><a href="https://www.instagram.com/thetulip_wedding/" title="Instagram The Tulip Weddings"
+                rel="noopener noreferrer">Instagram @thetulip_wedding</a></li>
             <li><a href="https://www.tiktok.com/@dtulip_wedding" title="TikTok The Tulip Weddings"
                 rel="noopener noreferrer">TikTok @dtulip_wedding</a></li>
             <li><a href="https://www.facebook.com/p/Dtulip-Bridal-Events-100042830275870/"

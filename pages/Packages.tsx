@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import Section from '../components/Section';
 import Button from '../components/Button';
+import PageHero from '../components/PageHero';
 import { WHATSAPP_NUMBER } from '../constants';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Check,
   MessageCircle,
-  Star,
   Sparkles,
   Home,
   Tent,
@@ -44,39 +44,48 @@ const PACKAGES_LIST = [
   {
     id: 'h1',
     category: 'hall',
-    title: 'HALL BAROKAH SRI VILLAGE',
-    price: 'RM 22,000',
+    title: 'Villa Barokah',
+    price: 'RM 19,500',
     pax: '',
     featured: true,
-    image: '/assets/images/hall/barokah-village/barokah-village-01.jpg',
-    desc: 'Pakej "All-in" paling popular. Termasuk penginapan homestay keluarga.',
+    image: '/assets/images/hall/villa-barokah/villa-barokah-exterior.png',
+    desc: 'Pakej perkahwinan lengkap di villa dengan pilihan jumlah tetamu mengikut keperluan majlis anda.',
     includes: [
-      'Sewa Dewan & Homestay',
-      'Catering (Beriani/Minyak)',
-      'Lauk Pengantin & Dome VIP',
-      'Pelamin Grand 30ft',
-      'Busana Sanding L&P + Makeup',
-      'Full Photography + Outdoor',
-      'PA System, DJ & Karaoke'
+      'Sewa Dewan & Bilik Persiapan Pengantin',
+      'Katering Lengkap Mengikut Jumlah Tetamu',
+      'Set Buffet Line & Pramusaji',
+      'Meja & Kerusi Tetamu',
+      'Pelamin Dewan Standard (30 × 16 Kaki)',
+      'Set Meja Makan Beradab VIP',
+      'Busana Sanding Lelaki & Perempuan',
+      'Solekan Nikah & Sanding',
+      'Fotografi Nikah & Sanding',
+      'Album, Bingkai Foto & Softcopy Tanpa Had',
+      'Sesi Fotografi Outdoor',
+      'Karpet Laluan & Hiasan Bunga',
+      'Set Meja & Kerusi Nikah',
+      'Aksesori Pengantin & Pintu Gerbang Standard',
+      'Kemudahan Tempat Letak Kereta'
     ]
   },
   {
     id: 'h2',
     category: 'hall',
-    title: 'Pakej Dewan Intimate',
+    title: 'Dewan Intimate',
     price: 'RM 14,600',
     pax: '',
     image: '/assets/images/hall/laman-puteri/laman-puteri-01.jpg',
-    desc: 'Untuk majlis resepsi formal dan selesa di dewan berhawa dingin sepenuhnya.',
+    desc: 'Pakej perkahwinan dalam suasana intim dan selesa di dewan berhawa dingin sepenuhnya.',
     includes: [
-      'Sewa Dewan (Aircond)',
-      'Catering Mengikut Jumlah Tetamu',
-      'Pelamin Dewan Sahaja',
-      'Busana Songket/Moden & Makeup',
-      'Set Meja Beradab VIP',
-      'Photography (Nikah & Sanding)',
-      'Kek Pengantin 2 Tingkat',
-      'EMCEE & PA System'
+      'Sewa Dewan Berhawa Dingin',
+      'Katering Mengikut Jumlah Tetamu',
+      'Pelamin Dewan',
+      'Busana Songket atau Moden',
+      'Solekan Pengantin',
+      'Set Meja Makan Beradab VIP',
+      'Fotografi Nikah & Sanding',
+      'Kek Pengantin Dua Tingkat',
+      'Pengacara Majlis & Sistem PA'
     ]
   },
   {
@@ -212,7 +221,6 @@ const Packages: React.FC = () => {
   const [activeTab, setActiveTab] = useState('hall');
 
   const filteredPackages = PACKAGES_LIST.filter(pkg => pkg.category === activeTab);
-  const activeCategory = CATEGORIES.find(c => c.id === activeTab);
 
   const handleWhatsApp = (pkgName: string) => {
     const text = `Assalamualaikum, saya nak tanya pasal ${pkgName} ni. Boleh explain lebih detail tak?`;
@@ -221,31 +229,12 @@ const Packages: React.FC = () => {
 
   return (
     <>
-      {/* Header */}
-      {/* Header - Hero Style */}
-      <div className="relative h-[60vh] flex items-center justify-center bg-charcoal overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/assets/images/hero/packages-header.jpg"
-            alt="Packages Header Background"
-            className="w-full h-full object-cover opacity-60"
-          />
-          <div className="absolute inset-0 bg-black/35"></div>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 text-center animate-fade-in-up">
-          <span className="text-pink-400 font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-3 block">
-            Katalog 2026
-          </span>
-          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 text-white drop-shadow-md">
-            Pakej & Harga
-          </h1>
-          <p className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto font-light leading-relaxed">
-            Sedia merancang mengikut bajet anda? Kami menawarkan pelbagai pilihan pakej lengkap untuk majlis di Batu Pahat dan seluruh Johor.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        title="Pakej & Harga"
+        description="Pilihan pakej untuk majlis di Batu Pahat dan seluruh Johor. Hubungi kami untuk menyesuaikan pakej dengan bajet dan keperluan anda."
+        image="/assets/images/hero/packages-header.jpg"
+        imageAlt="Hiasan majlis perkahwinan The Tulip Weddings"
+      />
 
       <Section bgColor="silver" padding="none" className="pb-24 pt-16 min-h-screen">
         <div className="container mx-auto px-4">
@@ -254,27 +243,29 @@ const Packages: React.FC = () => {
 
           {/* Filter Section Header */}
           <div className="text-center mb-10">
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">Pilih Kategori Majlis</h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
+            <h2 className="font-serif text-3xl md:text-4xl font-medium text-charcoal mb-4">Pilih Kategori Majlis</h2>
+            <p className="text-gray-600 max-w-xl mx-auto">
               Setiap kategori direka khusus untuk memenuhi keperluan lokasi dan saiz majlis yang berbeza.
             </p>
           </div>
 
           {/* Custom Tab Navigation */}
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
+          <div className="flex flex-wrap justify-center gap-3 mb-8">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveTab(cat.id)}
-                className={`flex items-center gap-3 px-6 py-4 rounded-full transition-all duration-300 border ${activeTab === cat.id
-                  ? 'bg-charcoal text-white border-charcoal shadow-xl scale-105'
-                  : 'bg-white text-gray-500 border-gray-200 hover:border-pink-300 hover:text-pink-600'
+                type="button"
+                aria-pressed={activeTab === cat.id}
+                className={`flex items-center gap-3 px-5 py-3 rounded-xl transition-colors duration-200 border ${activeTab === cat.id
+                  ? 'bg-charcoal text-white border-charcoal'
+                  : 'bg-surface text-gray-700 border-gray-200 hover:border-primaryDark hover:text-primaryDark'
                   }`}
               >
-                <cat.icon size={20} className={activeTab === cat.id ? 'text-pink-400' : 'text-gray-400'} />
+                <cat.icon size={19} className={activeTab === cat.id ? 'text-pink-200' : 'text-gray-500'} aria-hidden="true" />
                 <div className="text-left flex flex-col justify-center">
                   <span className="block font-bold text-sm md:text-base leading-none mb-0.5">{cat.label}</span>
-                  <span className={`text-[10px] uppercase tracking-wider leading-none ${activeTab === cat.id ? 'text-gray-400' : 'text-gray-400 hidden md:block'}`}>
+                  <span className={`text-xs leading-none ${activeTab === cat.id ? 'text-gray-200' : 'text-gray-600 hidden md:block'}`}>
                     {activeTab === cat.id ? 'Sedang Dilihat' : cat.subtitle}
                   </span>
                 </div>
@@ -284,10 +275,9 @@ const Packages: React.FC = () => {
 
           {/* Footer Note - Moved Here */}
           <div className="text-center mb-12 max-w-2xl mx-auto">
-            <div className="bg-pink-50/50 border border-pink-100 p-4 rounded-xl shadow-sm flex items-start gap-3 text-left md:items-center">
-              <Sparkles className="w-5 h-5 text-pink-400 shrink-0 mt-0.5 md:mt-0" />
-              <p className="text-gray-600 text-xs leading-relaxed">
-                <strong className="text-pink-600">Nota:</strong> Harga tertera adalah harga permulaan (starting price). Pakej boleh diubah suai mengikut bajet & impian anda. Hubungi kami untuk sebut harga rasmi.
+            <div className="border-y border-gray-200 py-4 text-left">
+              <p className="text-sm leading-relaxed text-gray-700">
+                Harga yang dipaparkan ialah harga permulaan. Pakej boleh disesuaikan mengikut bajet dan keperluan majlis. Hubungi kami untuk sebut harga.
               </p>
             </div>
           </div>
@@ -303,70 +293,77 @@ const Packages: React.FC = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
-                  className={`relative flex flex-col bg-white rounded-[2.5rem] overflow-hidden border transition-all duration-500 group hover:-translate-y-2 ${pkg.featured
-                    ? 'border-pink-200 shadow-2xl shadow-pink-100/50'
-                    : 'border-gray-100 shadow-xl'
-                    }`}
+                  className="relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-surface"
                 >
-                  {pkg.featured && (
-                    <div className="absolute top-4 left-4 bg-pink-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest z-20 shadow-lg flex items-center gap-1">
-                      <Sparkles size={10} /> Popular
-                    </div>
-                  )}
-
                   {/* Image Area */}
-                  <div className="h-56 overflow-hidden relative">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-60 z-10"></div>
+                  <div className="h-56 overflow-hidden relative bg-gray-200">
                     <img
                       src={pkg.image}
                       alt={pkg.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
                     />
+                    {pkg.featured && (
+                      <div className="absolute top-4 left-4 bg-surface px-3 py-1.5 text-xs font-semibold text-charcoal flex items-center gap-1.5">
+                        <Sparkles size={13} className="text-primaryDark" aria-hidden="true" /> Pilihan pakej
+                      </div>
+                    )}
                     {pkg.pax && (
                       <div className="absolute bottom-4 left-4 z-20">
-                        <span className="inline-block px-2 py-1 bg-white/20 backdrop-blur-md border border-white/30 text-white rounded-md text-[10px] font-bold uppercase tracking-wider">
+                        <span className="inline-block bg-charcoal/80 px-3 py-1.5 text-xs font-medium text-white">
                           {pkg.pax}
                         </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="p-8 pb-0">
-                    <h3 className="font-serif text-2xl font-bold text-charcoal leading-tight mb-2 min-h-[3.5rem]">
+                  <div className="p-6 pb-0 md:p-7 md:pb-0">
+                    <h3 className="font-serif text-2xl font-medium text-charcoal leading-tight mb-3 min-h-[3.5rem]">
                       {pkg.title}
                     </h3>
                     <div className="flex items-baseline gap-1 mb-4">
-                      <span className="text-sm text-gray-400 font-medium">Bermula</span>
-                      <span className="text-2xl font-bold text-pink-600">{pkg.price}</span>
+                      <span className="text-sm text-gray-600 font-medium">Bermula dari</span>
+                      <span className="text-2xl font-semibold text-primaryDark">{pkg.price}</span>
                     </div>
-                    <p className="text-gray-500 text-sm leading-relaxed mb-6 min-h-[3rem]">
+                    <p className="text-gray-700 text-sm leading-relaxed mb-6 min-h-[3rem]">
                       {pkg.desc}
                     </p>
-                    <div className="h-px w-full bg-gray-100"></div>
+                    <div className="h-px w-full bg-gray-200"></div>
                   </div>
 
-                  <div className="p-8 pt-6 flex-grow">
-                    <p className="text-xs font-bold uppercase text-gray-400 mb-4 tracking-widest">Apa Yang Termasuk:</p>
+                  <div className="p-6 pt-5 flex-grow md:p-7 md:pt-5">
+                    <p className="text-sm font-semibold text-charcoal mb-4">Termasuk dalam pakej</p>
                     <ul className="space-y-3 mb-8">
                       {pkg.includes.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-3 text-sm text-gray-600">
-                          <div className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${pkg.featured ? 'bg-pink-100 text-pink-600' : 'bg-gray-100 text-gray-400'}`}>
-                            <Check size={12} strokeWidth={3} />
+                          <div className="mt-0.5 w-5 h-5 flex items-center justify-center shrink-0 text-primaryDark">
+                            <Check size={15} strokeWidth={2.5} aria-hidden="true" />
                           </div>
                           <span className="leading-snug">{item}</span>
                         </li>
                       ))}
                     </ul>
+                    {'details' in pkg && pkg.details && (
+                      <details className="mb-8 rounded-xl border border-gray-200 bg-white/70 px-4 py-3">
+                        <summary className="cursor-pointer text-sm font-medium text-primaryDark marker:text-primaryDark">
+                          Lihat butiran pakej penuh
+                        </summary>
+                        <ul className="mt-3 space-y-3 border-t border-gray-200 pt-3">
+                          {pkg.details.map((item, idx) => (
+                            <li key={idx} className="text-sm leading-relaxed text-gray-600">{item}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
                   </div>
 
-                  <div className="p-8 pt-0 mt-auto">
+                  <div className="p-6 pt-0 mt-auto md:p-7 md:pt-0">
                     <Button
                       fullWidth
-                      variant={pkg.featured ? 'primary' : 'outline'}
+                      variant="primary"
                       onClick={() => handleWhatsApp(pkg.title)}
-                      className={pkg.featured ? 'shadow-lg shadow-pink-200' : ''}
                     >
-                      <MessageCircle size={18} className="mr-2" /> Tanya Pakej Ini
+                      <MessageCircle size={18} className="mr-2" aria-hidden="true" /> Tanya tentang pakej
                     </Button>
                   </div>
 

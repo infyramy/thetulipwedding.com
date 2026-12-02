@@ -2,35 +2,18 @@ import React from 'react';
 import Section from '../components/Section';
 import HallCard from '../components/HallCard';
 import Map from '../components/Map';
+import PageHero from '../components/PageHero';
 import { HALLS } from '../constants';
 
 const Hall: React.FC = () => {
   return (
     <>
-      {/* Header - Hero Style */}
-      <div className="relative h-[60vh] flex items-center justify-center bg-charcoal overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/assets/images/hero/hero-hall-bg.jpg"
-            alt="Hall Header Background"
-            className="w-full h-full object-cover opacity-60"
-          />
-          <div className="absolute inset-0 bg-black/35"></div>
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 text-center animate-fade-in-up">
-          <span className="text-pink-400 font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-3 block">
-            Lokasi Majlis
-          </span>
-          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 text-white drop-shadow-md">
-            Dewan Eksklusif
-          </h1>
-          <p className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto font-light leading-relaxed">
-            Ruang yang sempurna untuk meraikan cinta anda bersama keluarga dan sahabat handai di Batu Pahat.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        title="Dewan Eksklusif"
+        description="Pilihan dewan untuk meraikan majlis bersama keluarga dan sahabat di Batu Pahat."
+        image="/assets/images/hero/hero-hall-bg.jpg"
+        imageAlt="Dewan majlis The Tulip Weddings"
+      />
 
       <Section bgColor="silver">
         <div className="container mx-auto px-4">

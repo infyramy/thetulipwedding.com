@@ -1,6 +1,6 @@
 /**
  * Social Feed Scraper
- * Runs daily to scrape Instagram and TikTok posts for @dtulip_wedding
+ * Runs daily to scrape current Instagram and TikTok handles for The Tulip Weddings
  * Downloads thumbnails locally to avoid CORS issues in the browser.
  * Saves results to public/social-feed.json for static serving.
  *
@@ -23,7 +23,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = path.join(__dirname, '../public/social-feed.json');
 const THUMB_DIR = path.join(__dirname, '../public/assets/images/social');
 
-const IG_USERNAME = 'dtulip_wedding';
+const IG_USERNAME = 'thetulip_wedding';
 const TIKTOK_USERNAME = 'dtulip_wedding';
 
 // ─── Utility ──────────────────────────────────────────────────────────────────
@@ -124,6 +124,8 @@ async function scrapeInstagram() {
             if (rawPosts.length > 0) {
                 console.log(`[IG] ✓ Got ${rawPosts.length} posts via API v1`);
             }
+        } else {
+            console.warn(`[IG] API v1 returned HTTP ${res.status}`);
         }
     } catch (err) {
         console.warn('[IG] Method 1 failed:', err.message);
@@ -154,6 +156,8 @@ async function scrapeInstagram() {
                     };
                 });
                 if (rawPosts.length > 0) console.log(`[IG] ✓ Got ${rawPosts.length} posts via fallback`);
+            } else {
+                console.warn(`[IG] Profile API fallback returned HTTP ${res.status} without timeline data`);
             }
         } catch (err) {
             console.warn('[IG] Method 2 failed:', err.message);
@@ -161,7 +165,42 @@ async function scrapeInstagram() {
     }
 
     if (rawPosts.length === 0) {
-        console.warn('[IG] ⚠ No posts found.');
+        // Older Instagram responses included profile media in window._sharedData.
+        // Keep this fallback for deployments where the public HTML still exposes it.
+        try {
+            const res = await fetchUrl(`https://www.instagram.com/${IG_USERNAME}/`, {
+                'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+                'Accept': 'text/html,application/xhtml+xml',
+                'Accept-Language': 'en-US,en;q=0.9',
+            });
+
+            const match = res.body.match(/window\._sharedData\s*=\s*({.+?});<\/script>/);
+            if (res.status === 200 && match) {
+                const sharedData = JSON.parse(match[1]);
+                const edges = sharedData?.entry_data?.ProfilePage?.[0]?.graphql?.user
+                    ?.edge_owner_to_timeline_media?.edges || [];
+                rawPosts = edges.slice(0, 12).map(({ node }) => ({
+                    id: node.shortcode,
+                    url: `https://www.instagram.com/p/${node.shortcode}/`,
+                    remoteThumb: node.thumbnail_src || node.display_url,
+                    caption: node.edge_media_to_caption?.edges?.[0]?.node?.text?.slice(0, 120) || '',
+                    likes: node.edge_media_preview_like?.count || 0,
+                    isVideo: node.is_video || false,
+                    type: 'instagram',
+                    timestamp: node.taken_at_timestamp,
+                }));
+
+                if (rawPosts.length > 0) console.log(`[IG] ✓ Got ${rawPosts.length} posts from profile HTML`);
+            } else {
+                console.warn(`[IG] Profile HTML returned HTTP ${res.status} without embedded timeline data`);
+            }
+        } catch (err) {
+            console.warn('[IG] Profile HTML fallback failed:', err.message);
+        }
+    }
+
+    if (rawPosts.length === 0) {
+        console.warn('[IG] ⚠ Could not read the public profile. Confirm the account username and public visibility.');
         return [];
     }
 
@@ -326,6 +365,12 @@ async function main() {
     }
 
     const [igPosts, ttPosts] = await Promise.all([scrapeInstagram(), scrapeTikTok()]);
+
+    if (igPosts.length === 0 && ttPosts.length === 0) {
+        console.warn('[Feed] No fresh posts were scraped. Keeping the existing feed and its original lastUpdated value.');
+        process.exitCode = 1;
+        return;
+    }
 
     const output = {
         lastUpdated: new Date().toISOString(),

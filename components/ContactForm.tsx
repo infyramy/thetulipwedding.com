@@ -191,7 +191,7 @@ Boleh tolong bagi quotation? Terima kasih! 😊`.trim();
                 <Button
                   onClick={handleWhatsAppSubmit}
                   disabled={!formData.packageType}
-                  className="flex-[2] bg-[#25D366] hover:bg-[#128C7E] border-none text-white shadow-xl shadow-green-200 hover:shadow-green-300/50"
+                  className="flex-[2] bg-primaryDark hover:bg-pink-800 border-none text-white transition-colors"
                 >
                   <Send size={18} className="mr-2" /> WhatsApp Kami
                 </Button>

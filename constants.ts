@@ -5,7 +5,7 @@ export const WHATSAPP_NUMBER = "60127707912";
 export const CONTACT_EMAIL = "dtulipdeco@gmail.com";
 
 export const SOCIAL_LINKS = {
-  INSTAGRAM: "https://www.instagram.com/dtulip_wedding/?__d=1%2F", // Keep ID if username is same, update if changed
+  INSTAGRAM: "https://www.instagram.com/thetulip_wedding/",
   TIKTOK: "https://www.tiktok.com/@dtulip_wedding",
   FACEBOOK: "https://www.facebook.com/p/Dtulip-Bridal-Events-100042830275870/"
 };
@@ -38,35 +38,37 @@ export const PACKAGES: Package[] = [
   // --- FULL PACKAGES (HALL/VILLA) ---
   {
     id: 'p_villa',
-    name: 'HALL BAROKAH SRI VILLAGE',
-    price: 'Bermula RM 22,000',
-    description: 'Pakej Premium "All-in" termasuk Penginapan Keluarga.',
+    name: 'Villa Barokah',
+    price: 'RM 19,500 (500 orang) · RM 24,200 (700 orang) · RM 30,500 (1,001 orang)',
+    description: 'Pakej dewan lengkap untuk 500, 700 atau 1,001 tetamu, merangkumi katering, makan beradab, busana, solekan dan fotografi.',
     features: [
-      'Sewa Dewan & Homestay',
-      'Catering Mengikut Jumlah Tetamu',
-      'Lauk Pengantin: Siakap, Udang, Ayam, Sayur',
-      'Pelamin Dewan Standard (30x16ft)',
-      'Busana L&P + Makeup (Nikah & Sanding)',
-      'Photography (Nikah & Sanding Same Day)',
-      'PERCUMA: Outdoor Session & Softcopy'
+      'Katering buffet lengkap dan makan beradab.',
+      'Dewan, bilik persiapan pengantin dan parking.',
+      'Pelamin standard 30 × 16 kaki, hiasan dan 6 flower stand.',
+      'Busana pengantin serta solekan nikah dan sanding.',
+      'Fotografi nikah dan sanding pada hari yang sama.',
+      'Album, bingkai, softcopy tanpa had dan sesi outdoor.',
+      'Kelengkapan nikah disediakan. Nikah hari berbeza: tambah RM300.'
     ],
-    image: '/assets/images/hall/barokah-village/barokah-village-01.jpg',
+    image: '/assets/images/hall/villa-barokah/villa-barokah-exterior.png',
     category: 'Full',
     featured: true,
   },
   {
     id: 'p_dewan_f',
-    name: 'Pakej Dewan Intimate',
+    name: 'Dewan Intimate',
     price: 'Bermula RM 14,600',
-    description: 'Pilihan popular untuk majlis resepsi meriah di Laman Puteri.',
+    description: 'Pakej perkahwinan dalam suasana intim dan selesa di dewan berhawa dingin sepenuhnya.',
     features: [
-      'Catering Mengikut Jumlah Tetamu',
-      '2 Set Buffet Line + Makan Berdamai VIP',
-      'Pelamin Dewan Sahaja',
-      'Makeup Nikah & Sanding',
-      'Busana Sanding L&P',
-      'Photography 2 Event (Same Day)',
-      'EMCEE, PA System & Kek Pengantin 2 Tingkat'
+      'Sewa Dewan Berhawa Dingin',
+      'Katering Mengikut Jumlah Tetamu',
+      'Pelamin Dewan',
+      'Busana Songket atau Moden',
+      'Solekan Pengantin',
+      'Set Meja Makan Beradab VIP',
+      'Fotografi Nikah & Sanding',
+      'Kek Pengantin Dua Tingkat',
+      'Pengacara Majlis & Sistem PA'
     ],
     image: '/assets/images/hall/laman-puteri/laman-puteri-01.jpg',
     category: 'Full',
@@ -187,7 +189,7 @@ export const HALLS: Hall[] = [
   {
     id: 'h_laman',
     name: 'Laman Puteri',
-    capacity: 'Max 800 Pax',
+    capacity: '800 tetamu',
     location: 'Batu Pahat',
     address: 'No 2 jalan siswa Jaya 1 taman siswa Jaya 86400 parit raja, Batu Pahat, Johor',
     priceRange: 'Pakej Bermula RM 14,600',
@@ -206,7 +208,7 @@ export const HALLS: Hall[] = [
   {
     id: 'h_glass',
     name: 'Kluang Container Glasshouse',
-    capacity: 'Max 600 Pax',
+    capacity: '600 tetamu',
     location: 'Kluang',
     address: 'Lot 10943, Jalan 2, Taman Bersatu, 86000 Kluang, Johor',
     priceRange: 'Pakej Bermula RM 26,000',
@@ -225,32 +227,22 @@ export const HALLS: Hall[] = [
   },
   {
     id: 'h_barokah',
-    name: 'Barokah Sri Village',
-    capacity: 'Max 1000 Pax',
+    name: 'Villa Barokah',
+    capacity: '1,001 tetamu',
     location: 'Batu Pahat',
     address: "Lot 6548 Lor Muda (T/L JKB 316) PT Karjo, 86400 Parit Raja, Batu Pahat, Johor Darul Ta'zim",
-    priceRange: 'Pakej Bermula RM 19,500',
-    facilities: ['Suasana Desa Damai', 'Dewan Luas', 'Parking Mudah', 'Surau'],
+    priceRange: 'Pakej Bermula RM19,500',
+    facilities: ['Dewan acara', 'Kolam renang', 'Bilik persiapan pengantin (9.00 pagi–5.00 petang)', 'Parking tetamu', 'Meja & kerusi tetamu'],
     images: [
-      '/assets/images/hall/barokah-village/barokah-village-01.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-02.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-03.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-04.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-05.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-06.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-07.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-08.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-09.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-10.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-11.jpg',
-      '/assets/images/hall/barokah-village/barokah-village-12.jpg',
+      '/assets/images/hall/villa-barokah/villa-barokah-exterior.png',
+      '/assets/images/hall/villa-barokah/villa-barokah-pool.png',
     ],
     coordinates: { lat: 1.8500, lng: 102.9300 },
   },
   {
     id: 'h_villa',
     name: 'Villa Kemboja',
-    capacity: 'Max 1000 Pax',
+    capacity: '1000 tetamu',
     location: 'Batu Pahat',
     address: '6A, Jalan Kampung Parit Lapis / Peserai, Kampung Peserai Pantai, 83000 Batu Pahat, Johor',
     priceRange: 'Pakej Bermula RM 21,700',

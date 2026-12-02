@@ -16,14 +16,14 @@ const Button: React.FC<ButtonProps> = ({
   disabled,
   ...props 
 }) => {
-  const baseStyles = "inline-flex items-center justify-center font-sans font-medium transition-all duration-300 ease-in-out rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+  const baseStyles = "inline-flex items-center justify-center font-sans font-medium transition-colors duration-200 ease-out rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaryDark disabled:cursor-not-allowed disabled:opacity-60";
   
   const variants = {
-    primary: "bg-black text-white hover:bg-roseGold focus:ring-black border border-transparent disabled:bg-gray-300 disabled:text-gray-500 disabled:hover:bg-gray-300",
-    secondary: "bg-roseGold text-white hover:bg-black focus:ring-roseGold border border-transparent disabled:bg-gray-200 disabled:text-gray-400",
-    outline: "bg-transparent text-charcoal border border-charcoal hover:bg-charcoal hover:text-white focus:ring-charcoal disabled:border-gray-300 disabled:text-gray-400 disabled:hover:bg-transparent disabled:hover:text-gray-400",
-    ghost: "bg-transparent text-charcoal hover:text-roseGold hover:bg-primary/10 disabled:text-gray-300 disabled:hover:bg-transparent",
-    white: "bg-white text-charcoal hover:bg-gray-100 hover:text-black focus:ring-white border border-transparent disabled:bg-gray-200 disabled:text-gray-400",
+    primary: "bg-primaryDark text-white hover:bg-pink-700 border border-transparent disabled:bg-gray-300 disabled:text-gray-600",
+    secondary: "bg-charcoal text-white hover:bg-charcoalLight border border-transparent disabled:bg-gray-300 disabled:text-gray-600",
+    outline: "bg-transparent text-charcoal border border-charcoal/40 hover:bg-charcoal hover:text-white focus-visible:outline-charcoal disabled:border-gray-300 disabled:text-gray-400",
+    ghost: "bg-transparent text-charcoal hover:text-primaryDark hover:bg-primary/60 disabled:text-gray-400 disabled:hover:bg-transparent",
+    white: "bg-white text-charcoal hover:bg-primary/60 border border-white disabled:bg-gray-200 disabled:text-gray-500",
   };
 
   const sizes = {

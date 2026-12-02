@@ -10,6 +10,8 @@ import Hall from './pages/Hall';
 import Vendors from './pages/Vendors';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 
 import { AnimatePresence } from 'framer-motion';
 import PageTransition from './components/PageTransition';
@@ -53,6 +55,8 @@ const AnimatedRoutes = () => {
         <Route path="/vendors" element={<PageTransition><Vendors /></PageTransition>} />
         <Route path="/gallery" element={<PageTransition><Gallery /></PageTransition>} />
         <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
+        <Route path="/privacy-policy" element={<PageTransition><PrivacyPolicy /></PageTransition>} />
+        <Route path="/terms-of-service" element={<PageTransition><TermsOfService /></PageTransition>} />
       </Routes>
     </AnimatePresence>
   );
