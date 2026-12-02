@@ -78,13 +78,13 @@ const Contact: React.FC = () => {
               <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
                 <iframe
                   title="Peta lokasi The Tulip Weddings di Parit Raja, Batu Pahat"
-                  src="https://maps.google.com/maps?q=The%20Tulip%20Wedding%20%26%20Events,%20Parit%20Raja,%20Batu%20Pahat&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=102.9029%2C1.8448%2C102.9429%2C1.8648&layer=mapnik&marker=1.8548%2C102.9229"
                   width="100%"
                   height="220"
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   className="block"
                 />
               </div>
